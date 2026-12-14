@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Etalase Produk PUI-PT PASDeg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body{margin:0;padding:16px 8px;background:#F6FBFA;font-family:'Inter',system-ui,sans-serif;color:#12302F}
+    .pui-prod-wrap{max-width:1200px;margin:0 auto;box-sizing:border-box}
+    .pui-prod-wrap *{box-sizing:border-box}
+    .pui-prod-layout{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}
+    .pui-prod-main{flex:1 1 640px;display:flex;flex-direction:column;gap:16px;min-width:0}
+    .pui-prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px}
+    .pui-prod-card{background:#fff;border:1px solid #D7ECEA;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s ease,transform .2s ease}
+    .pui-prod-card:hover{box-shadow:0 10px 28px rgba(11,122,119,.08);transform:translateY(-2px)}
+    .pui-prod-imgbox{height:200px;background:#C4E6E3;display:flex;align-items:center;justify-content:center;color:#0B5F5C;font-weight:600;font-size:14px;overflow:hidden;position:relative}
+    .pui-prod-imgbox img{width:100%;height:100%;object-fit:cover;display:block}
+    .pui-prod-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .pui-prod-cat{display:inline-block;align-self:flex-start;background:#E3F4F2;color:#0B7A77;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+    .pui-prod-title{font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:18px;font-weight:700;line-height:1.3;margin:0;color:#12302F}
+    .pui-prod-inv{font-size:13px;color:#4A6766;line-height:1.45;margin:0}
+    .pui-prod-detail-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:#F6FBFA;color:#0B7A77;border:1.5px solid #B7DAD7;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+    .pui-prod-detail-btn:hover{background:#E3F4F2;border-color:#0B7A77}
+    .pui-prod-price{font-family:'Plus Jakarta Sans','Inter',sans-serif;font-weight:800;font-size:21px;color:#0B7A77;margin-top:auto;padding-top:4px}
+    .pui-prod-price-empty{font-size:15px;font-weight:700;color:#6E8B89}
+    .pui-prod-add{background:#0B7A77;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:14px;min-height:44px;cursor:pointer;width:100%;transition:background .15s}
+    .pui-prod-add:hover{background:#096361}
+    .pui-prod-add:disabled{background:#CFE3E1;color:#4A6766;cursor:not-allowed}
+    .pui-prod-cart{flex:0 0 340px;max-width:100%;background:#fff;border:1px solid #D7ECEA;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px;position:sticky;top:16px}
+    @media (max-width:960px){.pui-prod-cart{flex:1 1 100%;position:static}}
+    .pui-prod-cart-head{display:flex;justify-content:space-between;align-items:center}
+    .pui-prod-cart-head h2{font-family:'Plus Jakarta Sans','Inter',sans-serif;font-size:20px;font-weight:800;margin:0}
+    .pui-prod-badge{background:#0B7A77;color:#fff;font-weight:700;font-size:13px;min-width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 8px}
+    .pui-prod-empty{font-size:14px;line-height:1.6;color:#4A6766;margin:0}
+    .pui-prod-citem{display:flex;flex-direction:column;gap:8px;border-bottom:1px solid #E3F4F2;padding-bottom:14px}
+    .pui-prod-cname{font-weight:600;font-size:14px}
+    .pui-prod-crow{display:flex;justify-content:space-between;align-items:center}
+    .pui-prod-qtywrap{display:flex;align-items:center;gap:10px}
+    .pui-prod-qbtn{width:40px;height:40px;border-radius:12px;border:1.5px solid #B7DAD7;background:#fff;color:#0B7A77;font-size:18px;font-weight:700;cursor:pointer}
+    .pui-prod-qbtn:hover{background:#E3F4F2}
+    .pui-prod-qty{min-width:20px;text-align:center;font-weight:700}
+    .pui-prod-cline{font-weight:700;font-size:14px}
+    .pui-prod-total{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;font-family:'Plus Jakarta Sans','Inter',sans-serif}
+    .pui-prod-field label{font-weight:600;font-size:14px;display:block;margin-bottom:6px;color:#12302F}
+    .pui-prod-field input,.pui-prod-field textarea{width:100%;font-family:inherit;font-size:15px;padding:11px 14px;border:1.5px solid #B7DAD7;border-radius:12px;background:#fff;color:#12302F;min-height:44px}
+    .pui-prod-field input:focus,.pui-prod-field textarea:focus{outline:2px solid #0B7A77;outline-offset:1px}
+    .pui-prod-wa{display:block;text-align:center;font-weight:700;padding:14px 18px;border-radius:999px;text-decoration:none;font-size:15px;transition:background .15s}
+    .pui-prod-wa.ready{background:#1F8F4E;color:#fff}
+    .pui-prod-wa.ready:hover{background:#18753f;color:#fff}
+    .pui-prod-wa.disabled{background:#CFE3E1;color:#4A6766;pointer-events:none}
+    .pui-prod-hint{font-size:12px;color:#4A6766;line-height:1.5;margin:0}
+
+    /* Modal Detail Produk */
+    .pui-modal-backdrop{position:fixed;inset:0;background:rgba(12,41,40,.58);display:none;align-items:center;justify-content:center;padding:20px;z-index:99999}
+    .pui-modal-backdrop.open{display:flex}
+    .pui-modal-box{background:#fff;border-radius:24px;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.22);border:1px solid #D7ECEA;position:relative}
+    .pui-modal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 24px;border-bottom:1px solid #E3F4F2;position:sticky;top:0;background:#fff;z-index:2}
+    .pui-modal-close{width:38px;height:38px;border-radius:999px;border:1.5px solid #B7DAD7;background:#fff;color:#12302F;font-size:20px;line-height:1;cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+    .pui-modal-close:hover{background:#E3F4F2;color:#0B7A77}
+    .pui-modal-content{padding:24px;display:flex;flex-direction:column;gap:18px}
+    .pui-modal-hero{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+    .pui-modal-thumb{width:140px;height:140px;border-radius:16px;background:#C4E6E3;overflow:hidden;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#0B5F5C;font-weight:600;font-size:12px}
+    .pui-modal-thumb img{width:100%;height:100%;object-fit:cover}
+    .pui-modal-specs{display:grid;grid-template-columns:1fr;gap:10px}
+    .pui-spec-row{background:#F6FBFA;border:1px solid #E3F4F2;border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:185px 1fr;gap:10px;align-items:start}
+    @media (max-width:600px){.pui-spec-row{grid-template-columns:1fr;gap:4px}}
+    .pui-spec-label{font-size:12px;font-weight:700;color:#0B7A77;text-transform:uppercase;letter-spacing:.04em}
+    .pui-spec-val{font-size:14px;color:#12302F;line-height:1.55;word-break:break-word}
+    .pui-cert-link{display:inline-flex;align-items:center;gap:6px;background:#FDE9C9;color:#5A3600;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;text-decoration:none}
+    .pui-cert-link:hover{background:#fbd9a3;color:#3d2400}
+    .pui-modal-foot{padding:16px 24px 22px;border-top:1px solid #E3F4F2;display:flex;flex-wrap:wrap;gap:12px;justify-content:flex-end;align-items:center}
+    .pui-modal-btn-sec{background:#F6FBFA;color:#12302F;border:1.5px solid #B7DAD7;border-radius:999px;padding:11px 20px;font-weight:700;font-size:14px;cursor:pointer}
+    .pui-modal-btn-pri{background:#0B7A77;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:14px;cursor:pointer}
+    .pui-modal-btn-pri:disabled{background:#CFE3E1;color:#4A6766;cursor:not-allowed}
+  </style>
+</head>
+<body>
+  <div class="pui-prod-wrap" id="pui-etalase-app">
+    <div class="pui-prod-layout">
+      <div class="pui-prod-main">
+        <div class="pui-prod-grid" id="pui-prod-grid"></div>
+        <p class="pui-prod-hint">Klik <strong>Detail Produk</strong> pada masing-masing kartu untuk melihat nomor paten, tautan sertifikat paten, komposisi, izin edar, dan spesifikasi lainnya.</p>
+      </div>
+
+      <aside class="pui-prod-cart">
+        <div class="pui-prod-cart-head">
+          <h2>Keranjang</h2>
+          <span class="pui-prod-badge" id="pui-cart-count">0</span>
+        </div>
+        <div id="pui-cart-items"></div>
+        <div class="pui-prod-total">
+          <span>Total</span>
+          <span id="pui-cart-total">Rp 0</span>
+        </div>
+        <div class="pui-prod-field">
+          <label for="pui-buyer-name">Nama pemesan</label>
+          <input id="pui-buyer-name" type="text" placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="pui-prod-field">
+          <label for="pui-buyer-addr">Alamat pengiriman</label>
+          <textarea id="pui-buyer-addr" rows="3" placeholder="Masukkan alamat lengkap pengiriman"></textarea>
+        </div>
+        <a id="pui-wa-btn" href="#" target="_blank" rel="noopener" class="pui-prod-wa disabled">Pesan via WhatsApp</a>
+        <p class="pui-prod-hint" id="pui-cart-hint">Pilih produk dan isi nama serta alamat untuk memesan.</p>
+        <p class="pui-prod-hint" id="pui-wa-note"></p>
+      </aside>
+    </div>
+
+    <div class="pui-modal-backdrop" id="pui-detail-modal" role="dialog" aria-modal="true" aria-labelledby="pui-modal-title">
+      <div class="pui-modal-box">
+        <div class="pui-modal-top">
+          <div>
+            <span class="pui-prod-cat" id="pui-modal-cat"></span>
+            <h3 class="pui-prod-title" id="pui-modal-title" style="font-size:21px;margin-top:8px"></h3>
+          </div>
+          <button type="button" class="pui-modal-close" id="pui-modal-close-x" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="pui-modal-content">
+          <div class="pui-modal-hero">
+            <div class="pui-modal-thumb" id="pui-modal-thumb"></div>
+            <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px">
+              <div class="pui-prod-inv" id="pui-modal-inv"></div>
+              <div class="pui-prod-price" id="pui-modal-price" style="margin-top:4px"></div>
+            </div>
+          </div>
+          <div class="pui-modal-specs" id="pui-modal-specs"></div>
+        </div>
+        <div class="pui-modal-foot">
+          <button type="button" class="pui-modal-btn-sec" id="pui-modal-close-btn">Tutup</button>
+          <button type="button" class="pui-modal-btn-pri" id="pui-modal-add-btn">Tambah ke keranjang</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    // =========================================================================
+    // PENGATURAN WHATSAPP (Ubah nomor tujuan di sini kapan saja)
+    // WA_NUMBER: gunakan format internasional tanpa + atau 0 (contoh: 6281287944402)
+    // =========================================================================
+    var WA_NUMBER = '6281287944402';
+    var WA_DISPLAY = '0812-8794-4402';
+
+    // =========================================================================
+    // DAFTAR PRODUK (3 Produk Utama + 5 Template Etalase Placeholder)
+    // Anda dapat mengedit, menambah, atau mengisi data produk di bawah ini.
+    // Untuk link sertifikat paten (patentUrl), bisa pakai URL Media Library WP
+    // maupun link Google Drive.
+    // =========================================================================
+    var PRODUCTS = [
+      {
+        id: 1,
+        name: 'Cookies Daun Djati',
+        image: 'https://lppm.ubaya.ac.id/pui-pasdeg/wp-content/uploads/sites/73/2026/12/Produk_Djatie_Cookies.jpg',
+        inventor: 'Go Tjie Kok, Ardhia Deasy Rosita Dewi, M.Sc, Elia Devina Puspitasari',
+        price: 34000,
+        category: 'Makanan Ringan / Kukis Fungsional',
+        patentNo: 'IDS000014149 (Paten Sederhana)',
+        patentUrl: 'https://lppm.ubaya.ac.id/pui-pasdeg/wp-content/uploads/sites/73/2026/11/0001-4.jpg',
+        composition: 'Tepung Bubuk Daun Jati, Margarin, Minyak Nabati, Brown Sugar, Kuning Telur, Perisa Vanila, Tepung Maizena, Baking Powder, Baking Soda, Choco chip (Varian)',
+        weightVolume: '[Isi berat bersih / jumlah isi, misal: 150 g]',
+        bpomPirt: 'P-IRT: 205351611011527',
+        shelfLife: '[Isi masa penyimpanan, misal: 3 bulan pada suhu ruang]',
+        description: '[Isi deskripsi produk Cookies Daun Djati di sini]',
+        isPlaceholder: false
+      },
+      {
+        id: 2,
+        name: "D'Herbs Coffee — Kopi Celup Daun Jati & Kelor",
+        image: 'https://lppm.ubaya.ac.id/pui-pasdeg/wp-content/uploads/sites/73/2026/12/Produk_Djatie_Kopi_Celup.jpg',
+        inventor: 'Go Tjie Kok',
+        price: 16000,
+        category: 'Minuman Herbal / Kopi Celup',
+        patentNo: 'IDS000014178 (Paten Sederhana)',
+        patentUrl: 'https://lppm.ubaya.ac.id/pui-pasdeg/wp-content/uploads/sites/73/2026/11/0001-7.jpg',
+        composition: 'Kopi bubuk (90%), daun jati bubuk, daun kelor bubuk (No Sugar)',
+        weightVolume: '120 g (10 kantong @12 g)',
+        bpomPirt: '[Isi nomor izin edar BPOM / P-IRT]',
+        shelfLife: '[Isi masa penyimpanan, misal: 12 bulan di tempat kering]',
+        description: '[Isi deskripsi produk Kopi Celup di sini]',
+        isPlaceholder: false
+      },
+      {
+        id: 3,
+        name: 'Tea Djati — Teh Celup Herbal Daun Jati',
+        image: 'https://lppm.ubaya.ac.id/pui-pasdeg/wp-content/uploads/sites/73/2026/12/Produk_Djatie_Teh_Celup.jpg',
+        inventor: 'Go Tjie Kok, Noviaty Kresna Darmasetiawan, Hany Mustikasari, Theresia Endang Widoeri Widyastuti',
+        price: 16000,
+        category: 'Minuman Herbal / Teh Celup',
+        patentNo: 'IDS000014177 (Paten Sederhana)',
+        patentUrl: 'https://lppm.ubaya.ac.id/pui-pasdeg/wp-content/uploads/sites/73/2026/11/0001-5.jpg',
+        composition: 'Bubuk Daun Djati, Bubuk Kayu Manis',
+        weightVolume: '[Isi berat bersih / jumlah kantong]',
+        bpomPirt: '[Isi nomor izin edar BPOM / P-IRT]',
+        shelfLife: '[Isi masa penyimpanan]',
+        description: '[Isi deskripsi produk Tea Djati di sini]',
+        isPlaceholder: false
+      },
+      { id: 4, name: '[Nama Produk 4]', image: '', inventor: '[Nama Inventor]', price: 0, category: '[Kategori Produk]', patentNo: '[Nomor Paten]', patentUrl: '', composition: '[Isi komposisi bahan]', weightVolume: '[Isi berat / jumlah / volume]', bpomPirt: '[Isi nomor BPOM / P-IRT]', shelfLife: '[Isi masa penyimpanan]', description: '[Isi deskripsi produk di sini]', isPlaceholder: true },
+      { id: 5, name: '[Nama Produk 5]', image: '', inventor: '[Nama Inventor]', price: 0, category: '[Kategori Produk]', patentNo: '[Nomor Paten]', patentUrl: '', composition: '[Isi komposisi bahan]', weightVolume: '[Isi berat / jumlah / volume]', bpomPirt: '[Isi nomor BPOM / P-IRT]', shelfLife: '[Isi masa penyimpanan]', description: '[Isi deskripsi produk di sini]', isPlaceholder: true },
+      { id: 6, name: '[Nama Produk 6]', image: '', inventor: '[Nama Inventor]', price: 0, category: '[Kategori Produk]', patentNo: '[Nomor Paten]', patentUrl: '', composition: '[Isi komposisi bahan]', weightVolume: '[Isi berat / jumlah / volume]', bpomPirt: '[Isi nomor BPOM / P-IRT]', shelfLife: '[Isi masa penyimpanan]', description: '[Isi deskripsi produk di sini]', isPlaceholder: true },
+      { id: 7, name: '[Nama Produk 7]', image: '', inventor: '[Nama Inventor]', price: 0, category: '[Kategori Produk]', patentNo: '[Nomor Paten]', patentUrl: '', composition: '[Isi komposisi bahan]', weightVolume: '[Isi berat / jumlah / volume]', bpomPirt: '[Isi nomor BPOM / P-IRT]', shelfLife: '[Isi masa penyimpanan]', description: '[Isi deskripsi produk di sini]', isPlaceholder: true },
+      { id: 8, name: '[Nama Produk 8]', image: '', inventor: '[Nama Inventor]', price: 0, category: '[Kategori Produk]', patentNo: '[Nomor Paten]', patentUrl: '', composition: '[Isi komposisi bahan]', weightVolume: '[Isi berat / jumlah / volume]', bpomPirt: '[Isi nomor BPOM / P-IRT]', shelfLife: '[Isi masa penyimpanan]', description: '[Isi deskripsi produk di sini]', isPlaceholder: true }
+    ];
+
+    var cart = {}, activeModalId = null;
+    function fmtRp(n) { return 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    function esc(str) { return String(str || '').replace(/[&<>"']/g, function(m) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+
+    function notifyHeight() {
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: 'pui-etalase-height', height: document.documentElement.scrollHeight }, '*');
+        } catch (e) {}
+      }
+    }
+
+    function renderGrid() {
+      var grid = document.getElementById('pui-prod-grid');
+      if (!grid) return;
+      grid.innerHTML = PRODUCTS.map(function(p) {
+        var imgHtml = p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<span>[FOTO PRODUK]</span>';
+        var priceHtml = (!p.isPlaceholder && p.price > 0) ? '<div class="pui-prod-price">' + fmtRp(p.price) + '</div>' : '<div class="pui-prod-price pui-prod-price-empty">Segera Hadir</div>';
+        var disabledAttr = (p.isPlaceholder || p.price <= 0) ? ' disabled' : '';
+        var btnLabel = (p.isPlaceholder || p.price <= 0) ? 'Segera Hadir' : 'Tambah ke keranjang';
+        return '<div class="pui-prod-card"><div class="pui-prod-imgbox">' + imgHtml + '</div><div class="pui-prod-body"><span class="pui-prod-cat">' + esc(p.category) + '</span><h3 class="pui-prod-title">' + esc(p.name) + '</h3><p class="pui-prod-inv">Inventor: ' + esc(p.inventor) + '</p><button type="button" class="pui-prod-detail-btn" data-detail="' + p.id + '">Detail Produk</button>' + priceHtml + '<button type="button" class="pui-prod-add" data-add="' + p.id + '"' + disabledAttr + '>' + btnLabel + '</button></div></div>';
+      }).join('');
+      notifyHeight();
+    }
+
+    function setQty(id, q) { if (q <= 0) delete cart[id]; else cart[id] = q; renderCart(); }
+
+    function renderCart() {
+      var itemsEl = document.getElementById('pui-cart-items'), countEl = document.getElementById('pui-cart-count'), totalEl = document.getElementById('pui-cart-total'), waBtn = document.getElementById('pui-wa-btn'), hintEl = document.getElementById('pui-cart-hint'), noteEl = document.getElementById('pui-wa-note'), buyerEl = document.getElementById('pui-buyer-name'), addrEl = document.getElementById('pui-buyer-addr');
+      if (!itemsEl) return;
+      var inCart = PRODUCTS.filter(function(p) { return cart[p.id] > 0; });
+      var count = inCart.reduce(function(s, p) { return s + cart[p.id]; }, 0);
+      var total = inCart.reduce(function(s, p) { return s + p.price * cart[p.id]; }, 0);
+      countEl.textContent = count;
+      totalEl.textContent = fmtRp(total);
+      noteEl.textContent = 'Pesanan Anda akan dibuka di WhatsApp ke nomor ' + WA_DISPLAY + ' beserta daftar produk. Pembayaran dan pengiriman dikonfirmasi oleh tim PUI.';
+      itemsEl.innerHTML = inCart.length === 0 ? '<p class="pui-prod-empty">Keranjang masih kosong. Tambahkan produk dari etalase.</p>' : inCart.map(function(p) {
+        var q = cart[p.id];
+        return '<div class="pui-prod-citem"><div class="pui-prod-cname">' + esc(p.name) + '</div><div class="pui-prod-crow"><div class="pui-prod-qtywrap"><button type="button" class="pui-prod-qbtn" data-dec="' + p.id + '">-</button><span class="pui-prod-qty">' + q + '</span><button type="button" class="pui-prod-qbtn" data-inc="' + p.id + '">+</button></div><div class="pui-prod-cline">' + fmtRp(p.price * q) + '</div></div></div>';
+      }).join('');
+      var buyer = buyerEl.value.trim(), addr = addrEl.value.trim(), ready = count > 0 && buyer.length > 0 && addr.length > 0;
+      if (ready) {
+        var lines = inCart.map(function(p) { return '- ' + p.name + ' x' + cart[p.id] + ' (' + fmtRp(p.price * cart[p.id]) + ')'; }).join('\n');
+        var msg = 'Halo PUI-PT PASDeg, saya ingin memesan:\n' + lines + '\nTotal: ' + fmtRp(total) + '\n\nNama: ' + buyer + '\nAlamat pengiriman: ' + addr;
+        waBtn.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+        waBtn.className = 'pui-prod-wa ready';
+        hintEl.textContent = '';
+      } else {
+        waBtn.href = '#';
+        waBtn.className = 'pui-prod-wa disabled';
+        hintEl.textContent = 'Pilih produk dan isi nama serta alamat untuk memesan.';
+      }
+      notifyHeight();
+    }
+
+    function openModal(id) {
+      var p = PRODUCTS.filter(function(item) { return item.id === id; })[0];
+      if (!p) return;
+      activeModalId = id;
+      document.getElementById('pui-modal-cat').textContent = p.category;
+      document.getElementById('pui-modal-title').textContent = p.name;
+      document.getElementById('pui-modal-inv').textContent = 'Inventor: ' + p.inventor;
+      document.getElementById('pui-modal-price').textContent = (!p.isPlaceholder && p.price > 0) ? fmtRp(p.price) : 'Segera Hadir';
+      document.getElementById('pui-modal-thumb').innerHTML = p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '">' : '<span>[FOTO PRODUK]</span>';
+      var certVal = p.patentUrl ? '<a class="pui-cert-link" href="' + esc(p.patentUrl) + '" target="_blank" rel="noopener">Lihat Sertifikat Paten &#8599;</a>' : '<span style="color:#6E8B89">[Link file sertifikat paten belum diisi]</span>';
+      var specs = [['Nomor Paten', esc(p.patentNo)], ['File Sertifikat Paten', certVal], ['Kategori', esc(p.category)], ['Komposisi', esc(p.composition)], ['Berat / Jumlah / Volume', esc(p.weightVolume)], ['Nomor Izin Edar (BPOM / P-IRT)', esc(p.bpomPirt)], ['Masa Penyimpanan', esc(p.shelfLife)], ['Deskripsi Lain', esc(p.description)]];
+      document.getElementById('pui-modal-specs').innerHTML = specs.map(function(row) { return '<div class="pui-spec-row"><div class="pui-spec-label">' + row[0] + '</div><div class="pui-spec-val">' + row[1] + '</div></div>'; }).join('');
+      var addBtn = document.getElementById('pui-modal-add-btn');
+      addBtn.disabled = (p.isPlaceholder || p.price <= 0);
+      addBtn.textContent = (p.isPlaceholder || p.price <= 0) ? 'Segera Hadir' : 'Tambah ke keranjang';
+      document.getElementById('pui-detail-modal').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('pui-detail-modal').classList.remove('open'); activeModalId = null; }
+    var app = document.getElementById('pui-etalase-app');
+    if (!app) return;
+    app.addEventListener('click', function(e) {
+      var detailBtn = e.target.closest('[data-detail]'); if (detailBtn) { openModal(Number(detailBtn.getAttribute('data-detail'))); return; }
+      var addBtn = e.target.closest('[data-add]'); if (addBtn) { var id = Number(addBtn.getAttribute('data-add')); setQty(id, (cart[id] || 0) + 1); return; }
+      var incBtn = e.target.closest('[data-inc]'); if (incBtn) { var incId = Number(incBtn.getAttribute('data-inc')); setQty(incId, (cart[incId] || 0) + 1); return; }
+      var decBtn = e.target.closest('[data-dec]'); if (decBtn) { var decId = Number(decBtn.getAttribute('data-dec')); setQty(decId, (cart[decId] || 0) - 1); return; }
+    });
+    document.getElementById('pui-buyer-name').addEventListener('input', renderCart);
+    document.getElementById('pui-buyer-addr').addEventListener('input', renderCart);
+    document.getElementById('pui-modal-close-x').addEventListener('click', closeModal);
+    document.getElementById('pui-modal-close-btn').addEventListener('click', closeModal);
+    document.getElementById('pui-detail-modal').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+    document.getElementById('pui-modal-add-btn').addEventListener('click', function() { if (activeModalId) { setQty(activeModalId, (cart[activeModalId] || 0) + 1); closeModal(); } });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+    window.addEventListener('resize', notifyHeight);
+    renderGrid(); renderCart();
+  })();
+  </script>
+</body>
+</html>
